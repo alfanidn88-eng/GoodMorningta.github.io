@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💖 For Tata 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --p1: #FF85C1;
+  --p2: #FFB3D9;
+  --p3: #FFE0F0;
+  --p4: #FFF0F7;
+  --pdeep: #E8497A;
+  --pneon: #FF2D88;
+  --white: #FFFFFF;
+  --cream: #FFF8FC;
+  --mint: #B8F0E0;
+  --sky: #C8EEFF;
+  --yellow: #FFE066;
+  --stroke: #FF85C1;
+  --shadow: rgba(255,133,193,0.35);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html, body { width:100%; height:100%; overflow:hidden; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--p4);
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Ccircle cx='16' cy='16' r='12' fill='%23FF85C1' opacity='.5'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23FF2D88'/%3E%3C/svg%3E") 16 16, auto;
+}
+
+/* ── SCREENS ── */
+.screen {
+  position: fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  opacity:0; pointer-events:none;
+  transition: opacity .7s cubic-bezier(.4,0,.2,1);
+}
+.screen.active { opacity:1; pointer-events:all; }
+
+/* ══════════════════════════════════════════
+   LOBBY
+══════════════════════════════════════════ */
+#lobby {
+  background: linear-gradient(160deg, #fff5fa 0%, #ffe0f0 40%, #ffd6ea 100%);
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden;
+}
+
+/* Wobbly background blobs */
+.blob {
+  position:absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: .45;
+  animation: blobFloat 6s ease-in-out infinite alternate;
+}
+.blob1 { width:380px;height:380px;background:#ffb3d9;top:-100px;left:-100px; animation-delay:0s; }
+.blob2 { width:300px;height:300px;background:#ffd6ea;bottom:-80px;right:-80px; animation-delay:1.5s; }
+.blob3 { width:200px;height:200px;background:#ffecf5;top:40%;left:60%; animation-delay:3s; }
+
+@keyframes blobFloat {
+  from { transform:scale(1) translate(0,0); }
+  to   { transform:scale(1.12) translate(15px,-15px); }
+}
+
+/* Floating stars / sparkles */
+.sparkle {
+  position:absolute;
+  font-size:1.4rem;
+  animation: sparkleSpin 4s linear infinite;
+  opacity:.7;
+}
+@keyframes sparkleSpin {
+  0%   { transform:rotate(0deg) scale(1);   opacity:.7; }
+  50%  { transform:rotate(180deg) scale(1.3); opacity:1; }
+  100% { transform:rotate(360deg) scale(1); opacity:.7; }
+}
+
+/* Game card look */
+.lobby-card {
+  position:relative;
+  background: var(--white);
+  border-radius: 36px;
+  padding: 48px 52px 44px;
+  max-width: 480px;
+  width: 90%;
+  box-shadow:
+    0 0 0 4px var(--p2),
+    0 16px 60px var(--shadow),
+    inset 0 2px 0 rgba(255,255,255,0.9);
+  display:flex; flex-direction:column; align-items:center; gap:18px;
+  z-index: 2;
+  animation: cardBounceIn .9s cubic-bezier(.175,.885,.32,1.275) both;
+}
+@keyframes cardBounceIn {
+  from { transform:scale(.5) translateY(60px); opacity:0; }
+  to   { transform:scale(1) translateY(0);     opacity:1; }
+}
+
+/* Wavy top stripe */
+.lobby-card::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:12px;
+  background: repeating-linear-gradient(90deg, var(--p1) 0px, var(--p1) 20px, var(--p2) 20px, var(--p2) 40px);
+  border-radius: 36px 36px 0 0;
+}
+
+.lobby-cat {
+  font-size:88px;
+  line-height:1;
+  animation: catWiggle 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 6px 16px rgba(255,45,136,.25));
+  margin-top:6px;
+}
+@keyframes catWiggle {
+  0%,100%  { transform:rotate(-6deg) scale(1); }
+  25%      { transform:rotate(6deg) scale(1.06); }
+  50%      { transform:rotate(-3deg) scale(1.03); }
+  75%      { transform:rotate(5deg) scale(1.05); }
+}
+
+.lobby-badge {
+  background: var(--p3);
+  border: 2px solid var(--p2);
+  border-radius: 50px;
+  padding: 5px 18px;
+  font-size:.78rem;
+  font-weight:800;
+  color: var(--pdeep);
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.lobby-title {
+  font-family:'Baloo 2', cursive;
+  font-size: clamp(2rem,7vw,2.8rem);
+  font-weight:800;
+  color: var(--pdeep);
+  text-align:center;
+  line-height:1.1;
+}
+.lobby-title span {
+  color: var(--p1);
+  display:inline-block;
+  animation: bounce 1.2s ease infinite alternate;
+}
+@keyframes bounce {
+  from { transform:translateY(0); }
+  to   { transform:translateY(-6px); }
+}
+
+.lobby-sub {
+  font-size:1rem;
+  color:#c06090;
+  text-align:center;
+  font-weight:600;
+}
+
+.play-btn {
+  font-family:'Baloo 2', cursive;
+  font-size:1.5rem;
+  font-weight:800;
+  color:#fff;
+  background: linear-gradient(160deg, var(--p1) 0%, var(--pdeep) 100%);
+  border:none;
+  border-bottom: 5px solid #bf3060;
+  padding:14px 64px;
+  border-radius:50px;
+  cursor:pointer;
+  letter-spacing:1px;
+  box-shadow: 0 8px 30px rgba(255,45,136,.35);
+  transition:all .15s;
+  position:relative;
+  overflow:hidden;
+  margin-top:6px;
+}
+.play-btn::after {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:50%;
+  background:rgba(255,255,255,.25);
+  border-radius:50px 50px 0 0;
+}
+.play-btn:hover  { transform:translateY(-3px); box-shadow:0 14px 40px rgba(255,45,136,.45); }
+.play-btn:active { transform:translateY(2px); border-bottom-width:2px; }
+
+.lobby-dots {
+  display:flex; gap:8px; margin-top:4px;
+}
+.dot {
+  width:10px; height:10px;
+  border-radius:50%;
+  background:var(--p2);
+  animation:dotPulse 1.4s ease-in-out infinite;
+}
+.dot:nth-child(2){ animation-delay:.2s; background:var(--p1); }
+.dot:nth-child(3){ animation-delay:.4s; background:var(--pdeep); }
+@keyframes dotPulse {
+  0%,100%{ transform:scale(1); opacity:.6; }
+  50%    { transform:scale(1.4); opacity:1; }
+}
+
+/* ══════════════════════════════════════════
+   BLOCK SCREEN
+══════════════════════════════════════════ */
+#blockscreen {
+  background: linear-gradient(180deg,#fff0f7 0%,#ffe8f4 100%);
+}
+#block-canvas { position:absolute; inset:0; width:100%; height:100%; }
+
+/* ══════════════════════════════════════════
+   COUNTDOWN
+══════════════════════════════════════════ */
+#countdown-overlay {
+  position:fixed; inset:0;
+  background:rgba(255,240,250,.88);
+  backdrop-filter:blur(6px);
+  display:flex; align-items:center; justify-content:center;
+  z-index:200;
+  opacity:0; pointer-events:none;
+  transition:opacity .3s;
+}
+#countdown-overlay.show { opacity:1; pointer-events:all; }
+
+.cdown-inner {
+  text-align:center;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+}
+.cdown-label {
+  font-family:'Baloo 2',cursive;
+  font-size:1rem; font-weight:700;
+  color:var(--p1); letter-spacing:3px; text-transform:uppercase;
+}
+.cdown-num {
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(8rem,28vw,16rem);
+  font-weight:800;
+  color:var(--pdeep);
+  line-height:1;
+  text-shadow:
+    0 6px 0 #bf3060,
+    0 12px 40px rgba(255,45,136,.3);
+  animation:popIn .45s cubic-bezier(.175,.885,.32,1.275) both;
+}
+@keyframes popIn {
+  from { transform:scale(.2) rotate(-10deg); opacity:0; }
+  to   { transform:scale(1) rotate(0deg);    opacity:1; }
+}
+
+/* ══════════════════════════════════════════
+   DRIVE SCREEN
+══════════════════════════════════════════ */
+#drivescreen {
+  background:#c8eeff;
+  flex-direction:column;
+}
+#drive-canvas { position:absolute; inset:0; width:100%; height:100%; }
+
+/* ── CLOUD POPUP (full redesign, always on top) ── */
+#cloud-popup {
+  position:fixed; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  z-index:9999;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity .5s;
+}
+#cloud-popup.show { opacity:1; pointer-events:all; }
+
+.cloud-card {
+  background:#fff;
+  border-radius:40px;
+  padding:36px 44px 28px;
+  max-width:420px;
+  width:88%;
+  text-align:center;
+  box-shadow:
+    0 0 0 5px var(--p2),
+    0 24px 80px rgba(255,133,193,.45);
+  position:relative;
+  animation:cloudBounce 3s ease-in-out infinite;
+}
+@keyframes cloudBounce {
+  0%,100%{ transform:translateY(0) rotate(-.5deg); }
+  50%    { transform:translateY(-10px) rotate(.5deg); }
+}
+
+/* Bumpy cloud top edge */
+.cloud-card::before {
+  content:'';
+  position:absolute;
+  top:-22px; left:50%; transform:translateX(-50%);
+  width:90%;
+  height:44px;
+  background:
+    radial-gradient(circle 28px at 10% 100%, #fff 98%, transparent 99%),
+    radial-gradient(circle 22px at 28% 90%, #fff 98%, transparent 99%),
+    radial-gradient(circle 32px at 50% 100%, #fff 98%, transparent 99%),
+    radial-gradient(circle 24px at 72% 90%, #fff 98%, transparent 99%),
+    radial-gradient(circle 28px at 90% 100%, #fff 98%, transparent 99%);
+}
+
+.cloud-emoji {
+  font-size:84px;
+  display:block;
+  margin-bottom:8px;
+  animation:catWiggle 2s ease-in-out infinite;
+}
+.cloud-title {
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(1.3rem,4vw,1.7rem);
+  font-weight:800;
+  color:var(--pdeep);
+  margin-bottom:6px;
+}
+.cloud-sub {
+  font-size:.95rem;
+  color:#c06090;
+  font-weight:600;
+  margin-bottom:24px;
+}
+
+/* ── CONTINUE BUTTON – always visible & clickable ── */
+#continue-btn {
+  display:none;
+  position:fixed;
+  bottom:36px;
+  left:50%;
+  transform:translateX(-50%);
+  z-index:99999;
+  font-family:'Baloo 2',cursive;
+  font-size:1.3rem;
+  font-weight:800;
+  color:#fff;
+  background:linear-gradient(160deg,var(--p1),var(--pdeep));
+  border:none;
+  border-bottom:5px solid #bf3060;
+  padding:14px 52px;
+  border-radius:50px;
+  cursor:pointer;
+  box-shadow:0 10px 40px rgba(255,45,136,.4);
+  letter-spacing:1px;
+  animation:btnFloat 2s ease-in-out infinite;
+  transition:transform .15s, box-shadow .15s;
+}
+#continue-btn.visible { display:block; }
+#continue-btn:hover  { transform:translateX(-50%) translateY(-4px); box-shadow:0 16px 50px rgba(255,45,136,.5); }
+#continue-btn:active { transform:translateX(-50%) translateY(1px); border-bottom-width:2px; }
+
+@keyframes btnFloat {
+  0%,100% { transform:translateX(-50%) translateY(0); }
+  50%     { transform:translateX(-50%) translateY(-6px); }
+}
+#continue-btn:hover  { animation:none; transform:translateX(-50%) translateY(-4px); }
+
+/* ══════════════════════════════════════════
+   ENDING
+══════════════════════════════════════════ */
+#endscreen {
+  background:linear-gradient(160deg,#fff5fa,#ffd6ea,#ffb3d9);
+  overflow:hidden;
+}
+#credits-wrap {
+  position:absolute;
+  width:100%;
+  bottom:0;
+  display:flex; flex-direction:column; align-items:center;
+  gap:0;
+}
+#credits-roll {
+  width:100%;
+  text-align:center;
+  animation:rollUp 18s linear forwards;
+  padding-bottom:160px;
+}
+@keyframes rollUp {
+  from { transform:translateY(100vh); }
+  to   { transform:translateY(-220%); }
+}
+.cr-big {
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(2.2rem,8vw,4rem);
+  font-weight:800;
+  color:var(--pdeep);
+  margin:18px 0 4px;
+}
+.cr-label {
+  font-size:.82rem;
+  font-weight:800;
+  letter-spacing:3px;
+  color:var(--p1);
+  text-transform:uppercase;
+  margin-top:28px;
+}
+.cr-name {
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(1.5rem,5vw,2.4rem);
+  font-weight:800;
+  color:var(--pdeep);
+}
+.cr-hearts { font-size:2.5rem; margin:12px 0; }
+.cr-end {
+  font-family:'Baloo 2',cursive;
+  font-size:clamp(1.6rem,5vw,2.6rem);
+  font-weight:800;
+  color:var(--white);
+  background:var(--pdeep);
+  border-radius:20px;
+  padding:10px 36px;
+  display:inline-block;
+  margin:20px 0;
+  box-shadow:0 6px 0 #9f2050;
+}
+
+/* ══════════════════════════════════════════
+   GLOBAL DECORATIVE FLOATING HEARTS
+══════════════════════════════════════════ */
+.floaty {
+  position:fixed;
+  font-size:1.4rem;
+  pointer-events:none;
+  z-index:1;
+  animation:floatUp 6s linear infinite;
+  opacity:0;
+}
+@keyframes floatUp {
+  0%   { transform:translateY(0) rotate(0deg); opacity:0; }
+  10%  { opacity:.8; }
+  90%  { opacity:.4; }
+  100% { transform:translateY(-110vh) rotate(30deg); opacity:0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══ LOBBY ══ -->
+<div id="lobby" class="screen active">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <div class="lobby-card">
+    <div class="lobby-badge">✨ A Surprise For You ✨</div>
+    <div class="lobby-cat">🐱</div>
+    <div class="lobby-title">Halo, <span>Tata!</span><br>Ada sesuatu<br>buatmu 💖</div>
+    <div class="lobby-sub">Tekan play untuk mulai petualangan~</div>
+    <button class="play-btn" onclick="startGame()">▶ &nbsp;PLAY!</button>
+    <div class="lobby-dots">
+      <div class="dot"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ BLOCK BLAST ══ -->
+<div id="blockscreen" class="screen">
+  <canvas id="block-canvas"></canvas>
+</div>
+
+<!-- ══ COUNTDOWN ══ -->
+<div id="countdown-overlay">
+  <div class="cdown-inner">
+    <div class="cdown-label">Bersiap…</div>
+    <div class="cdown-num" id="cdown-num">5</div>
+  </div>
+</div>
+
+<!-- ══ DRIVE ══ -->
+<div id="drivescreen" class="screen">
+  <canvas id="drive-canvas"></canvas>
+</div>
+
+<!-- ══ CLOUD POPUP ══ -->
+<div id="cloud-popup">
+  <div class="cloud-card">
+    <span class="cloud-emoji" id="cloud-emoji">🐱</span>
+    <div class="cloud-title" id="cloud-title">Semangat ya Tata!</div>
+    <div class="cloud-sub" id="cloud-sub">Kamu pasti bisa! 💖</div>
+  </div>
+</div>
+
+<!-- ══ CONTINUE BTN (outside popup, truly fixed) ══ -->
+<button id="continue-btn" onclick="continueRide()">Lanjutkan ▶</button>
+
+<!-- ══ ENDING ══ -->
+<div id="endscreen" class="screen">
+  <div id="credits-wrap">
+    <div id="credits-roll">
+      <div class="cr-big">🌸 THE END 🌸</div>
+      <div style="font-size:4rem;margin:12px 0">🐱🚗💨</div>
+      <div class="cr-end">Selamat Pagi, Tata!</div>
+      <div class="cr-hearts">💖 💕 💗</div>
+      <div style="height:30px"></div>
+      <div class="cr-label">Dibuat dengan cinta oleh</div>
+      <div class="cr-name">ALFAN 💌</div>
+      <div style="height:20px"></div>
+      <div class="cr-label">Dipersembahkan untuk</div>
+      <div class="cr-name">TATA 🌸</div>
+      <div style="height:20px"></div>
+      <div class="cr-label">Animasi & Desain</div>
+      <div class="cr-name">ALFAN</div>
+      <div style="height:20px"></div>
+      <div class="cr-label">Semangat & Inspirasi</div>
+      <div class="cr-name">TATA ✨</div>
+      <div style="height:20px"></div>
+      <div class="cr-label">Special Thanks</div>
+      <div class="cr-name">Cinta yang tak terhingga 💕</div>
+      <div style="height:40px"></div>
+      <div class="cr-hearts">🐾 🐱 🐾</div>
+      <div style="height:20px"></div>
+      <div class="cr-big" style="font-size:1.5rem;color:#e8497a">Have a wonderful day!</div>
+      <div style="height:120px"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════════
+   UTILITIES
+════════════════════════════════════ */
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+// Floating hearts on lobby
+(function spawnFloaties(){
+  const emojis = ['💖','🌸','✨','💕','🎀','⭐','💗'];
+  function makeOne(){
+    const el = document.createElement('div');
+    el.className='floaty';
+    el.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    el.style.left = Math.random()*100+'vw';
+    el.style.bottom = '-40px';
+    el.style.animationDuration = (5+Math.random()*5)+'s';
+    el.style.animationDelay = (Math.random()*2)+'s';
+    el.style.fontSize = (.8+Math.random()*1.4)+'rem';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 10000);
+  }
+  setInterval(makeOne, 600);
+})();
+
+/* ════════════════════════════════════
+   BLOCK BLAST
+════════════════════════════════════ */
+const FONT5 = {
+  G:[[1,1,1,1],[1,0,0,0],[1,0,1,1],[1,0,0,1],[1,1,1,1]],
+  O:[[0,1,1,0],[1,0,0,1],[1,0,0,1],[1,0,0,1],[0,1,1,0]],
+  D:[[1,1,1,0],[1,0,0,1],[1,0,0,1],[1,0,0,1],[1,1,1,0]],
+  M:[[1,0,0,0,1],[1,1,0,1,1],[1,0,1,0,1],[1,0,0,0,1],[1,0,0,0,1]],
+  R:[[1,1,1,0],[1,0,0,1],[1,1,1,0],[1,0,1,0],[1,0,0,1]],
+  N:[[1,0,0,0,1],[1,1,0,0,1],[1,0,1,0,1],[1,0,0,1,1],[1,0,0,0,1]],
+  I:[[1,1,1],[0,1,0],[0,1,0],[0,1,0],[1,1,1]],
+  T:[[1,1,1,1,1],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0],[0,0,1,0,0]],
+  A:[[0,1,1,0],[1,0,0,1],[1,1,1,1],[1,0,0,1],[1,0,0,1]],
+};
+
+const BLOCK_COLS = [
+  '#FF85C1','#FFB3D9','#FF4FA3','#FFD6EA',
+  '#FF69B4','#E8497A','#FFC0D9','#FF2D88',
+];
+const BLOCK_BORDER = [
+  '#FF2D88','#FF85C1','#E8497A','#FF4FA3',
+  '#FFB3D9','#C8006B','#FF69B4','#E8497A',
+];
+
+function buildMessageGrid(words){
+  const allRows=[];
+  words.forEach((word,wi)=>{
+    const chars=word.toUpperCase().split('').filter(c=>FONT5[c]);
+    for(let r=0;r<5;r++){
+      let row=[];
+      chars.forEach((c,ci)=>{
+        if(ci>0) row.push(0);
+        (FONT5[c][r]||[]).forEach(v=>row.push(v));
+      });
+      allRows.push(row);
+    }
+    if(wi<words.length-1) allRows.push([]);
+  });
+  return allRows;
+}
+
+let bCanvas,bCtx,fallers=[],blocksDone=false;
+
+function initBlocks(){
+  bCanvas=document.getElementById('block-canvas');
+  bCtx=bCanvas.getContext('2d');
+  bCanvas.width=window.innerWidth;
+  bCanvas.height=window.innerHeight;
+
+  const grid=buildMessageGrid(['GOOD','MORNING','TATA']);
+  const maxCols=Math.max(...grid.map(r=>r.length));
+  const totalRows=grid.length;
+
+  let bw=Math.floor((bCanvas.width*.8)/maxCols);
+  let bh=Math.floor((bCanvas.height*.75)/totalRows);
+  const bs=Math.min(bw,bh,38);
+
+  const ox=(bCanvas.width - maxCols*bs)/2;
+  const oy=(bCanvas.height - totalRows*bs)/2;
+
+  let targets=[];
+  grid.forEach((row,ri)=>{
+    row.forEach((v,ci)=>{
+      if(!v) return;
+      const colorIdx=Math.floor(Math.random()*BLOCK_COLS.length);
+      targets.push({
+        tx:ox+ci*bs, ty:oy+ri*bs,
+        bw:bs-3, bh:bs-3,
+        color:BLOCK_COLS[colorIdx],
+        border:BLOCK_BORDER[colorIdx],
+      });
+    });
+  });
+
+  // Shuffle spawn order slightly
+  targets.sort(()=>Math.random()-.5);
+
+  fallers=targets.map((t,i)=>({
+    ...t,
+    x:t.tx,
+    y:-80-Math.random()*bCanvas.height*.6,
+    vy:4+Math.random()*3,
+    delay:i*12,
+    frame:0,
+    landed:false,
+    squish:1,
+  }));
+
+  blocksDone=false;
+  requestAnimationFrame(blockLoop);
+}
+
+function drawRoundedBlock(ctx,x,y,w,h,r,fill,stroke){
+  ctx.beginPath();
+  ctx.moveTo(x+r,y);
+  ctx.lineTo(x+w-r,y);
+  ctx.arcTo(x+w,y,x+w,y+r,r);
+  ctx.lineTo(x+w,y+h-r);
+  ctx.arcTo(x+w,y+h,x+w-r,y+h,r);
+  ctx.lineTo(x+r,y+h);
+  ctx.arcTo(x,y+h,x,y+h-r,r);
+  ctx.lineTo(x,y+r);
+  ctx.arcTo(x,y,x+r,y,r);
+  ctx.closePath();
+  ctx.fillStyle=fill;
+  ctx.fill();
+  // cartoon thick stroke
+  ctx.strokeStyle=stroke;
+  ctx.lineWidth=2.5;
+  ctx.stroke();
+  // shine
+  const sg=ctx.createLinearGradient(x,y,x,y+h*.5);
+  sg.addColorStop(0,'rgba(255,255,255,.55)');
+  sg.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=sg;
+  ctx.beginPath();
+  ctx.moveTo(x+r,y+2);
+  ctx.lineTo(x+w-r,y+2);
+  ctx.arcTo(x+w-2,y+2,x+w-2,y+r,r);
+  ctx.lineTo(x+w-2,y+h*.42);
+  ctx.lineTo(x+2,y+h*.42);
+  ctx.lineTo(x+2,y+r);
+  ctx.arcTo(x+2,y+2,x+r,y+2,r);
+  ctx.closePath();
+  ctx.fill();
+}
+
+function blockLoop(){
+  bCtx.clearRect(0,0,bCanvas.width,bCanvas.height);
+  // BG
+  const bg=bCtx.createLinearGradient(0,0,0,bCanvas.height);
+  bg.addColorStop(0,'#fff5fa');
+  bg.addColorStop(1,'#ffe0f0');
+  bCtx.fillStyle=bg;
+  bCtx.fillRect(0,0,bCanvas.width,bCanvas.height);
+
+  // Subtle grid dots
+  bCtx.fillStyle='rgba(255,133,193,.12)';
+  for(let x=20;x<bCanvas.width;x+=32)
+    for(let y=20;y<bCanvas.height;y+=32)
+      { bCtx.beginPath(); bCtx.arc(x,y,2,0,Math.PI*2); bCtx.fill(); }
+
+  let done=0;
+  fallers.forEach(f=>{
+    if(f.frame<f.delay){ f.frame++; return; }
+    if(f.landed){
+      // squish settle
+      if(f.squish>1) f.squish=Math.max(1,f.squish-.04);
+      const sw=f.bw*f.squish, sh=f.bh/f.squish;
+      drawRoundedBlock(bCtx, f.tx-(sw-f.bw)/2, f.ty+(sh-f.bh), sw, sh, 6, f.color, f.border);
+      done++;
+      return;
+    }
+    f.vy+=.35;
+    f.y+=f.vy;
+    if(f.y>=f.ty){ f.y=f.ty; f.landed=true; f.vy=0; f.squish=1.5; }
+    drawRoundedBlock(bCtx,f.tx,f.y,f.bw,f.bh,6,f.color,f.border);
+  });
+
+  if(done===fallers.length && !blocksDone){
+    blocksDone=true;
+    setTimeout(()=>{ startCountdown(); },700);
+    return;
+  }
+  requestAnimationFrame(blockLoop);
+}
+
+/* ════════════════════════════════════
+   COUNTDOWN
+════════════════════════════════════ */
+function startCountdown(){
+  const ov=document.getElementById('countdown-overlay');
+  const nm=document.getElementById('cdown-num');
+  ov.classList.add('show');
+  const seq=[5,3,2,1];
+  let i=0;
+  const delays=[2000,1000,1000,1000];
+  function tick(){
+    nm.style.animation='none';
+    void nm.offsetHeight;
+    nm.style.animation='popIn .45s cubic-bezier(.175,.885,.32,1.275) both';
+    nm.textContent=seq[i];
+    i++;
+    if(i<seq.length) setTimeout(tick,delays[i-1]);
+    else setTimeout(()=>{ ov.classList.remove('show'); setTimeout(startDrive,500); },1000);
+  }
+  tick();
+}
+
+/* ════════════════════════════════════
+   DRIVE SCENE
+════════════════════════════════════ */
+const CLOUD_DATA=[
+  {emoji:'😸',title:'Selamat Pagi, Tata!',    sub:'Semoga hari ini membawa banyak hal baik dan alasan untuk tersenyum! 🌟'},
+  {emoji:'😻',title:'Kamu Luar Biasa!',        sub:'Jangan takut dengan hari ini, kamu punya semua yang dibutuhkan untuk menjalaninya~ 😊'},
+  {emoji:'🥰',title:'Pagi baru, semangat baru!',         sub:'Kamu lebih kuat dari yang kamu kira! 💪'},
+  {emoji:'😺',title:'Kamu Dicintai Banget!',   sub:'Jangan pernah lupa itu, ya! 🌸'},
+  {emoji:'🐱',title:"You're Amazing, Tata!",   sub:'Bersinar terus seperti bintang! ✨'},
+];
+
+let dCanvas,dCtx,bgOff=0,driveRunning=false,catTick=0;
+let cloudSigns=[],trees=[],bgClouds=[];
+let currentSignIdx=-1;
+let signsDone=0;
+
+function startDrive(){
+  showScreen('drivescreen');
+  setTimeout(initDrive,200);
+}
+
+function initDrive(){
+  dCanvas=document.getElementById('drive-canvas');
+  dCtx=dCanvas.getContext('2d');
+  dCanvas.width=window.innerWidth;
+  dCanvas.height=window.innerHeight;
+
+  bgOff=0; catTick=0; signsDone=0; currentSignIdx=-1;
+
+  // Tree positions (world space)
+  trees=[];
+  for(let i=0;i<40;i++) trees.push({ wx:i*160+100, type:Math.floor(Math.random()*3) });
+
+  // Background clouds
+  bgClouds=[];
+  for(let i=0;i<7;i++) bgClouds.push({ x:i*300+80, y:40+Math.random()*100, w:90+Math.random()*80, spd:.4+Math.random()*.3 });
+
+  // Sign clouds (world space, spaced)
+  cloudSigns=CLOUD_DATA.map((d,i)=>({ wx:900+i*1680, triggered:false, data:d }));
+
+  driveRunning=true;
+  driveLoop();
+}
+
+function driveLoop(){
+  if(!driveRunning) return;
+  catTick++;
+  dCtx.clearRect(0,0,dCanvas.width,dCanvas.height);
+
+  drawDriveSky();
+  drawMountains();
+  drawBgClouds();
+  drawTrees();
+  drawRoad();
+  drawCar(dCanvas.width*.22, dCanvas.height*.67);
+
+  // Check triggers
+  const trigger=cloudSigns.find(c=>!c.triggered && bgOff+dCanvas.width*.22 >= c.wx-40);
+  if(trigger){
+    trigger.triggered=true;
+    driveRunning=false;
+    showSign(trigger.data);
+    return;
+  }
+
+  if(cloudSigns.every(c=>c.triggered)){
+    driveRunning=false;
+    goTunnel();
+    return;
+  }
+
+  bgOff+=2.8;
+  requestAnimationFrame(driveLoop);
+}
+
+function drawDriveSky(){
+  const g=dCtx.createLinearGradient(0,0,0,dCanvas.height*.65);
+  g.addColorStop(0,'#c8eeff');
+  g.addColorStop(.6,'#e8f7ff');
+  g.addColorStop(1,'#ffe8f4');
+  dCtx.fillStyle=g;
+  dCtx.fillRect(0,0,dCanvas.width,dCanvas.height*.65);
+
+  // Sun
+  const sx=dCanvas.width*.85, sy=80;
+  dCtx.save();
+  dCtx.fillStyle='#ffe066';
+  dCtx.shadowColor='#ffe066';
+  dCtx.shadowBlur=30;
+  dCtx.beginPath(); dCtx.arc(sx,sy,36,0,Math.PI*2); dCtx.fill();
+  dCtx.shadowBlur=0;
+  // rays
+  dCtx.strokeStyle='#ffe066'; dCtx.lineWidth=3;
+  for(let a=0;a<360;a+=45){
+    const rad=a*Math.PI/180;
+    dCtx.beginPath();
+    dCtx.moveTo(sx+Math.cos(rad)*44, sy+Math.sin(rad)*44);
+    dCtx.lineTo(sx+Math.cos(rad)*60, sy+Math.sin(rad)*60);
+    dCtx.stroke();
+  }
+  // smiley
+  dCtx.fillStyle='#e8900a';
+  dCtx.beginPath(); dCtx.arc(sx-10,sy-5,5,0,Math.PI*2); dCtx.fill();
+  dCtx.beginPath(); dCtx.arc(sx+10,sy-5,5,0,Math.PI*2); dCtx.fill();
+  dCtx.beginPath();
+  dCtx.arc(sx,sy+6,12,0,Math.PI);
+  dCtx.strokeStyle='#e8900a'; dCtx.lineWidth=2.5;
+  dCtx.stroke();
+  dCtx.restore();
+}
+
+function drawMountains(){
+  const W=dCanvas.width, H=dCanvas.height;
+  const mountains=[
+    {offFact:.08, cx:.15, w:.28, col:'#a5d6a7', snowCol:'rgba(255,255,255,.8)'},
+    {offFact:.08, cx:.45, w:.32, col:'#81c784', snowCol:'rgba(255,255,255,.75)'},
+    {offFact:.08, cx:.72, w:.3,  col:'#66bb6a', snowCol:'rgba(255,255,255,.7)'},
+    {offFact:.08, cx:1.0, w:.28, col:'#a5d6a7', snowCol:'rgba(255,255,255,.65)'},
+  ];
+  mountains.forEach(m=>{
+    const cx=((m.cx*W*2 - bgOff*m.offFact) % (W*2+200)) - 100;
+    const mh=H*.38;
+    // body
+    dCtx.fillStyle=m.col;
+    dCtx.beginPath();
+    dCtx.moveTo(cx-m.w*W*.55,H*.65);
+    dCtx.quadraticCurveTo(cx,H*.65-mh,cx+m.w*W*.55,H*.65);
+    dCtx.fill();
+    // snow
+    dCtx.fillStyle=m.snowCol;
+    dCtx.beginPath();
+    dCtx.moveTo(cx-m.w*W*.12,H*.65-mh+mh*.35);
+    dCtx.quadraticCurveTo(cx,H*.65-mh-8,cx+m.w*W*.12,H*.65-mh+mh*.35);
+    dCtx.fill();
+  });
+}
+
+function drawBgClouds(){
+  bgClouds.forEach(c=>{
+    c.x-=c.spd;
+    if(c.x+c.w<0) c.x=dCanvas.width+c.w;
+    drawCloudPuff(dCtx,c.x,c.y,c.w,'rgba(255,255,255,.92)');
+  });
+}
+
+function drawCloudPuff(ctx,x,y,w,col){
+  ctx.fillStyle=col;
+  ctx.beginPath();
+  ctx.arc(x+w*.15,y,w*.22,0,Math.PI*2);
+  ctx.arc(x+w*.42,y-w*.1,w*.28,0,Math.PI*2);
+  ctx.arc(x+w*.7,y,w*.2,0,Math.PI*2);
+  ctx.arc(x+w*.42,y+w*.1,w*.15,0,Math.PI*2);
+  ctx.fill();
+}
+
+function drawTrees(){
+  const H=dCanvas.height;
+  trees.forEach(t=>{
+    const sx=((t.wx*2 - bgOff)%(dCanvas.width*2+300))-150;
+    if(sx<-80||sx>dCanvas.width+80) return;
+    const th=60+Math.random()*0; // deterministic enough
+    // trunk
+    dCtx.fillStyle='#8d6e63';
+    dCtx.strokeStyle='#6d4c41';
+    dCtx.lineWidth=1.5;
+    dCtx.beginPath();
+    const tw=11;
+    dCtx.roundRect(sx-tw/2, H*.59, tw, H*.065, 3);
+    dCtx.fill(); dCtx.stroke();
+
+    // canopy – cartoon style with outline
+    const cColors=['#4caf50','#66bb6a','#388e3c'];
+    const cBorder=['#2e7d32','#388e3c','#1b5e20'];
+    const ci=t.type;
+    dCtx.fillStyle=cColors[ci];
+    dCtx.strokeStyle=cBorder[ci];
+    dCtx.lineWidth=2;
+    // bottom layer
+    dCtx.beginPath();
+    dCtx.moveTo(sx-28,H*.59);
+    dCtx.lineTo(sx,H*.59-50);
+    dCtx.lineTo(sx+28,H*.59);
+    dCtx.closePath();
+    dCtx.fill(); dCtx.stroke();
+    // top layer
+    dCtx.fillStyle='#81c784';
+    dCtx.strokeStyle=cBorder[ci];
+    dCtx.beginPath();
+    dCtx.moveTo(sx-18,H*.59-36);
+    dCtx.lineTo(sx,H*.59-72);
+    dCtx.lineTo(sx+18,H*.59-36);
+    dCtx.closePath();
+    dCtx.fill(); dCtx.stroke();
+  });
+}
+
+function drawRoad(){
+  const H=dCanvas.height, W=dCanvas.width;
+  // grass strip
+  dCtx.fillStyle='#66bb6a';
+  dCtx.fillRect(0,H*.63,W,H*.37);
+
+  // road body
+  dCtx.fillStyle='#e0c8d8';
+  dCtx.strokeStyle='#c9a0bb';
+  dCtx.lineWidth=3;
+  dCtx.beginPath();
+  dCtx.roundRect(0,H*.67,W,H*.2,0);
+  dCtx.fill();
+
+  // edges cartoon thick
+  dCtx.strokeStyle='#ffb3d9'; dCtx.lineWidth=4;
+  dCtx.beginPath(); dCtx.moveTo(0,H*.67); dCtx.lineTo(W,H*.67); dCtx.stroke();
+  dCtx.beginPath(); dCtx.moveTo(0,H*.87); dCtx.lineTo(W,H*.87); dCtx.stroke();
+
+  // dashes
+  const dw=50,gap=70;
+  dCtx.fillStyle='#ffb3d9';
+  for(let i=0;i<Math.ceil(W/(dw+gap))+2;i++){
+    const dx=(i*(dw+gap))-(bgOff%(dw+gap));
+    dCtx.beginPath();
+    dCtx.roundRect(dx,H*.77-4,dw,8,4);
+    dCtx.fill();
+  }
+
+  // flowers on grass
+  for(let i=0;i<12;i++){
+    const fx=((i*170+30-bgOff*1.1)%(W+100))-50;
+    const fy=H*.91+Math.sin(i)*8;
+    dCtx.font='18px serif';
+    dCtx.fillText(['🌸','🌼','🌺'][i%3],fx,fy);
+  }
+}
+
+function drawCar(cx,cy){
+  const ctx=dCtx;
+  const bob=Math.sin(catTick*.18)*1.8;
+  ctx.save();
+  ctx.translate(0,bob);
+
+  // shadow
+  ctx.fillStyle='rgba(200,150,180,.18)';
+  ctx.beginPath();
+  ctx.ellipse(cx,cy+28,68,12,0,0,Math.PI*2);
+  ctx.fill();
+
+  // body – cartoon thick outline
+  ctx.strokeStyle='#c8497a'; ctx.lineWidth=3.5;
+  ctx.fillStyle='#FFB3D9';
+  ctx.beginPath();
+  ctx.roundRect(cx-62,cy-26,124,44,14);
+  ctx.fill(); ctx.stroke();
+
+  // roof
+  ctx.fillStyle='#FFD6EA';
+  ctx.strokeStyle='#c8497a'; ctx.lineWidth=3;
+  ctx.beginPath();
+  ctx.moveTo(cx-34,cy-26);
+  ctx.bezierCurveTo(cx-28,cy-58,cx+28,cy-58,cx+38,cy-26);
+  ctx.fill(); ctx.stroke();
+
+  // windshield
+  ctx.fillStyle='rgba(200,240,255,.7)';
+  ctx.strokeStyle='#a0c8e8'; ctx.lineWidth=2;
+  ctx.beginPath();
+  ctx.moveTo(cx-20,cy-26);
+  ctx.bezierCurveTo(cx-14,cy-52,cx+18,cy-52,ctx.beginPath(),0);
+  // redo properly
+  ctx.beginPath();
+  ctx.moveTo(cx-18,cy-26);
+  ctx.lineTo(cx-10,cy-50);
+  ctx.lineTo(cx+16,cy-50);
+  ctx.lineTo(cx+28,cy-26);
+  ctx.fill(); ctx.stroke();
+
+  // strawberry sticker
+  ctx.font='20px serif';
+  ctx.fillText('🍓',cx-52,cy-6);
+  ctx.font='14px serif';
+  ctx.fillText('🎀',cx+34,cy-34);
+
+  // headlight
+  ctx.fillStyle='#fffde7';
+  ctx.strokeStyle='#f0c040'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.ellipse(cx+64,cy-8,9,6,0,0,Math.PI*2);
+  ctx.fill(); ctx.stroke();
+
+  // Cat driver
+  drawCartoonCat(ctx,cx+4,cy-42);
+
+  // Wheels
+  [cx-36,cx+32].forEach(wx=>{
+    const wy=cy+20;
+    ctx.fillStyle='#5d4037';
+    ctx.strokeStyle='#3e2723'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(wx,wy,16,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#ffe0f0';
+    ctx.strokeStyle='#c8497a'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(wx,wy,9,0,Math.PI*2); ctx.fill(); ctx.stroke();
+    // spokes
+    ctx.strokeStyle='#c8497a'; ctx.lineWidth=1.5;
+    for(let a=0;a<4;a++){
+      const r=a*Math.PI/2+catTick*.12;
+      ctx.beginPath();
+      ctx.moveTo(wx+Math.cos(r)*3,wy+Math.sin(r)*3);
+      ctx.lineTo(wx+Math.cos(r)*8,wy+Math.sin(r)*8);
+      ctx.stroke();
+    }
+  });
+
+  ctx.restore();
+}
+
+function drawCartoonCat(ctx,x,y){
+  // head – cartoon white with thick outline
+  ctx.fillStyle='#fff';
+  ctx.strokeStyle='#d4a0c0'; ctx.lineWidth=2.5;
+  ctx.beginPath(); ctx.arc(x,y,14,0,Math.PI*2); ctx.fill(); ctx.stroke();
+
+  // ears
+  [[-11,-12],[9,-12]].forEach(([ex,ey],i)=>{
+    ctx.fillStyle='#fff';
+    ctx.strokeStyle='#d4a0c0'; ctx.lineWidth=2;
+    ctx.beginPath();
+    ctx.moveTo(x+ex,y+ey);
+    ctx.lineTo(x+ex-(i?-5:-5),y+ey-11);
+    ctx.lineTo(x+ex+(i?5:5),y+ey-11);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // inner ear
+    ctx.fillStyle='#ffb3d9';
+    ctx.beginPath();
+    ctx.moveTo(x+ex,y+ey-1);
+    ctx.lineTo(x+ex-(i?-3:-3),y+ey-8);
+    ctx.lineTo(x+ex+(i?3:3),y+ey-8);
+    ctx.closePath(); ctx.fill();
+  });
+
+  // bow
+  ctx.font='12px serif';
+  ctx.fillText('🎀',x+5,y-16);
+
+  // eyes
+  const blink=(catTick%100>94);
+  ctx.fillStyle='#4a2040';
+  if(blink){
+    ctx.strokeStyle='#4a2040'; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.moveTo(x-8,y-3); ctx.lineTo(x-2,y-3); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x+2,y-3); ctx.lineTo(x+8,y-3); ctx.stroke();
+  } else {
+    ctx.beginPath(); ctx.arc(x-5,y-3,3.5,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x+5,y-3,3.5,0,Math.PI*2); ctx.fill();
+    ctx.fillStyle='#fff';
+    ctx.beginPath(); ctx.arc(x-4,y-4,1.2,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x+6,y-4,1.2,0,Math.PI*2); ctx.fill();
+    // cute shine
+    ctx.fillStyle='rgba(255,255,255,.6)';
+    ctx.beginPath(); ctx.arc(x-5,y-2,1,0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(x+5,y-2,1,0,Math.PI*2); ctx.fill();
+  }
+
+  // blush
+  ctx.fillStyle='rgba(255,133,193,.4)';
+  ctx.beginPath(); ctx.ellipse(x-10,y+3,5,3.5,-.3,0,Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(x+10,y+3,5,3.5,.3,0,Math.PI*2); ctx.fill();
+
+  // nose
+  ctx.fillStyle='#ffb3d9';
+  ctx.beginPath(); ctx.arc(x,y+3,2.2,0,Math.PI*2); ctx.fill();
+
+  // mouth
+  ctx.strokeStyle='#d4a0c0'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(x,y+5);
+  ctx.quadraticCurveTo(x-5,y+9,x-8,y+8); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x,y+5);
+  ctx.quadraticCurveTo(x+5,y+9,x+8,y+8); ctx.stroke();
+
+  // whiskers
+  ctx.strokeStyle='rgba(150,100,130,.5)'; ctx.lineWidth=1;
+  [[-3,1],[-3,4],[-3,7]].forEach(([wx,wy])=>{
+    ctx.beginPath(); ctx.moveTo(x+wx,y+wy); ctx.lineTo(x+wx-13,y+wy-.5); ctx.stroke();
+  });
+  [[3,1],[3,4],[3,7]].forEach(([wx,wy])=>{
+    ctx.beginPath(); ctx.moveTo(x+wx,y+wy); ctx.lineTo(x+wx+13,y+wy-.5); ctx.stroke();
+  });
+}
+
+/* ════════════════════════════════════
+   CLOUD SIGN LOGIC (fixed)
+════════════════════════════════════ */
+function showSign(data){
+  document.getElementById('cloud-emoji').textContent=data.emoji;
+  document.getElementById('cloud-title').textContent=data.title;
+  document.getElementById('cloud-sub').textContent=data.sub;
+  document.getElementById('cloud-popup').classList.add('show');
+  document.getElementById('continue-btn').classList.add('visible');
+}
+
+function continueRide(){
+  document.getElementById('cloud-popup').classList.remove('show');
+  document.getElementById('continue-btn').classList.remove('visible');
+  // Skip forward a bit so next cloud doesn't immediately retrigger
+  bgOff+=400;
+  driveRunning=true;
+  driveLoop();
+}
+
+/* ════════════════════════════════════
+   TUNNEL → END
+════════════════════════════════════ */
+function goTunnel(){
+  let alpha=0;
+  let tx=dCanvas.width+200;
+
+  function tunnelFrame(){
+    dCtx.clearRect(0,0,dCanvas.width,dCanvas.height);
+    drawDriveSky(); drawMountains(); drawTrees(); drawRoad();
+    bgOff+=3;
+    tx=Math.max(dCanvas.width*.78, tx-3);
+    drawCar(dCanvas.width*.22,dCanvas.height*.67);
+
+    // Tunnel
+    const TY=dCanvas.height*.58;
+    const TW=130,TH=160;
+    dCtx.fillStyle='#c8b0c0';
+    dCtx.strokeStyle='#a08090'; dCtx.lineWidth=3;
+    dCtx.beginPath();
+    dCtx.roundRect(tx-TW/2,TY,TW,TH,8);
+    dCtx.fill(); dCtx.stroke();
+    // arch hole
+    dCtx.fillStyle='#1a0a18';
+    dCtx.beginPath();
+    dCtx.arc(tx,TY+10,TW*.38,Math.PI,0);
+    dCtx.rect(tx-TW*.38,TY+10,TW*.76,TH*.7);
+    dCtx.fill();
+    // bricks
+    dCtx.strokeStyle='#b0a0b8'; dCtx.lineWidth=1;
+    for(let r=0;r<5;r++) for(let c=0;c<4;c++){
+      dCtx.beginPath();
+      dCtx.roundRect(tx-TW/2+c*33+(r%2?16:0),TY+r*22,32,20,2);
+      dCtx.stroke();
+    }
+
+    // Fade
+    alpha=Math.min(1,alpha+.012);
+    dCtx.fillStyle=`rgba(10,0,15,${alpha})`;
+    dCtx.fillRect(0,0,dCanvas.width,dCanvas.height);
+
+    if(alpha<1) requestAnimationFrame(tunnelFrame);
+    else setTimeout(()=>showScreen('endscreen'),600);
+  }
+  tunnelFrame();
+}
+
+/* ════════════════════════════════════
+   MAIN FLOW
+════════════════════════════════════ */
+function startGame(){
+  showScreen('blockscreen');
+  setTimeout(initBlocks,300);
+}
+</script>
+</body>
+</html>
